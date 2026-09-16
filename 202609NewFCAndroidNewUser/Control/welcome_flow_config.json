@@ -1,0 +1,140 @@
+
+{
+  "id": "202609NewFCAndroidNewUser_control",
+  "flows": {
+    "default": [
+      {
+        "stepId": "push_permission_request",
+        "dismiss": {
+          "stepId": "paywall"
+        },
+        "proceed": [
+          {
+            "stepId": "paywall"
+          }
+        ]
+      },
+      {
+        "stepId": "paywall",
+        "dismiss": {
+          "stepId": "survey"
+        },
+        "proceed": [
+          {
+            "stepId": "survey"
+          }
+        ]
+      },
+      {
+        "stepId": "survey",
+        "dismiss": {
+          "stepId": "tutorial"
+        },
+        "proceed": [
+          {
+            "stepId": "tutorial"
+          }
+        ]
+      },
+      {
+        "stepId": "tutorial",
+        "dismiss": {
+          "stepId": "finished"
+        },
+        "proceed": [
+          {
+            "stepId": "finished"
+          }
+        ]
+      }
+    ]
+  },
+  "start": [
+    {
+      "flowId": "default"
+    }
+  ],
+  "steps": [
+    {
+      "type": 100,
+      "stepId": "tutorial",
+      "content": {
+        "title": "Make your first animation!",
+        "video": "https://v.flipaclip.com/NERDB20i9kBKik2L1v9yH/master.m3u8",
+        "artwork": {
+          "url": "drawable://tutorial_artwork_medal"
+        },
+        "description": "20+ Million people made this, too!",
+        "videoArtwork": "drawable://tutorial_video_artwork",
+        "secondaryAction": "flipaclip://discover",
+        "secondaryActionTitle": "Discover more"
+      },
+      "showClose": true
+    },
+    {
+      "type": 102,
+      "stepId": "paywall",
+      "content": {
+        "placementId": "welcome_flow_v2"
+      },
+      "showClose": true
+    },
+    {
+      "type": 101,
+      "stepId": "survey",
+      "content": {
+        "id": "042424_exp_survey",
+        "forms": [
+          {
+            "id": "intent_screen",
+            "type": 0,
+            "title": "What brings you to FlipaClip?",
+            "action": {
+              "nextAction": [
+                {
+                  "formId": "end"
+                }
+              ]
+            },
+            "content": {
+              "style": 0,
+              "options": [
+                {
+                  "id": "intent_learn",
+                  "title": "I want to learn how to animate",
+                  "artwork": "https://s3.amazonaws.com/s.flipaclip.com/articles/MoZcySgktDwSIUO.png"
+                },
+                {
+                  "id": "intent_post",
+                  "title": "I want to post on social media",
+                  "artwork": "https://s3.amazonaws.com/s.flipaclip.com/articles/JJNqvDu33f2zj6s.png"
+                },
+                {
+                  "id": "intent_seeking",
+                  "title": "Seeking a mobile tool for school or work",
+                  "artwork": "https://s3.amazonaws.com/s.flipaclip.com/articles/BKaNfZCcvgqZzxY.png"
+                },
+                {
+                  "id": "intent_content",
+                  "title": "I want to check out cool animated content",
+                  "artwork": "https://s3.amazonaws.com/s.flipaclip.com/articles/4XXkhNmIYp78fVW.png"
+                }
+              ],
+              "singleSelection": true
+            },
+            "hideSkip": false,
+            "description": "Pick one."
+          }
+        ],
+        "showClose": false,
+        "startFormId": "intent_screen",
+        "hideProgress": true
+      }
+    },
+    {
+      "type": 103,
+      "stepId": "push_permission_request",
+      "showClose": false
+    }
+  ]
+}
